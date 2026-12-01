@@ -7,6 +7,30 @@ order: 2
 
 Hier sind die von den verschiedenen KoMata verabschiedeten Resolutionen zu finden:
 
+## Düsseldorf
+### Originäre Resolutionen
+Hier werden zeitnah die Resolutionen der KoMa 95 in Düsseldorf hinzugefügt.
+
+95/1 Resolution KI als Korrektur im Übungsbetrieb
+
+95/2 Resolution zum Gesetzentwurf der Staatsregierung zur Änderung des Bayerischen Hochschulinnovationsgesetzes
+
+95/3 Resolution gegen Privatisierung von öffentlichen Hochschulen
+
+95/4 Resolution zum Anschluss an die Leiden Declaration
+
+95/5 Resolution zur Integration von Beweisassistenten in das Studium
+
+95/6 Resolution zu Kürzungen & Schüler\*innen- und Studierendenprotesten
+
+### Anschluss-Resolutionen
+ Zudem wurde beschlossen, sich folgenden Resolutionen anzuschließen:
+- [**Resolution KI-Chatbots an Hochschulen**](https://wiki.kif.rocks/wiki/KIF540:Resolutionsentw%C3%BCrfe:KI-Chatbots_an_Hochschulen) von der Konferenz der Informatikfachschaften (KIF)
+- [**Resolution Verwaltungskostenbeiträge**](https://wiki.kif.rocks/wiki/KIF540:Resolutionsentw%C3%BCrfe:Verwaltungskostenbeitr%C3%A4ge) von der Konferenz der Informatikfachschaften (KIF)
+- [**Resolution & Kommentar Österreichs Unis retten**](https://wiki.kif.rocks/wiki/KIF540:Resolutionen/%C3%96sterreichs_Unis_Retten) von der Konferenz der Informatikfachschaften (KIF)
+- [**Resolution Forderung zu mehr Transparenz im Umgang mit Forschungs- und Arbeitsthemen**](https://www.fatama.org/resolutions/transperency-research/) von der Fachschaftentagung Maschinenbau (FaTaMa)
+
+
 ## Essen 
 ### Originäre Resolutionen
 [**94/1: Resolution zur verpflichtenden Unterzeichnung von Prüfungsprotokollen mündlicher Prüfungen**](https://file.komapedia.org/94_1.pdf)
