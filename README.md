@@ -87,3 +87,5 @@ Deployments are automated via a GitHub workflow:
 - The website host fetches updates from that branch every couple of minutes and refreshes what is served.
 
 The host configuration is defined in the [`die-KoMa/nix` repository](https://github.com/die-KoMa/nix).
+
+<!-- Dummy change to test PR workflows (do not merge) -->
