@@ -67,6 +67,16 @@ npm install  # install dependencies
 npm run dev  # start development server
 ```
 
+# Link checks
+
+Pull requests check only destinations absent from the published site on
+`release`. To reproduce this locally with a checkout of that branch, run
+`nix run .#check-added-links -- /path/to/release/homepage`.
+
+Run `nix run .#check-links` for the full check. GitHub Actions also runs it
+on `main` every Monday at 06:17 UTC. A failed scheduled run opens an issue
+or comments on the existing open issue. Close it once the problem is fixed.
+
 # Deployment
 
 Deployments are automated via a GitHub workflow:

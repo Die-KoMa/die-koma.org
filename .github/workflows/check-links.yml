@@ -3,6 +3,8 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '17 6 * * 1'
 jobs:
   check-links:
     name: 'Check for broken links'
@@ -30,8 +32,42 @@ jobs:
           BRANCH_NAME_OR_REF: ${{ github.head_ref || github.ref }}
         run: echo "name=BRANCH_NAME::${BRANCH_NAME_OR_REF#refs/heads/}" >> $GITHUB_ENV
       - run: echo "name=PR_NUMBER::$(jq --raw-output .pull_request.number "$GITHUB_EVENT_PATH")" >> $GITHUB_ENV
-      - run: nix --print-build-logs run .#check-links
+      - name: Check out the published site
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v6
+        with:
+          ref: release
+          path: published
+          persist-credentials: false
+      - name: Check added links
+        if: github.event_name == 'pull_request'
+        run: nix --print-build-logs run .#check-added-links -- published/homepage
+      - name: Check all links
+        if: github.event_name != 'pull_request'
+        run: nix --print-build-logs run .#check-links
       - name: Build and collect garbage
         run: |
           nix build .\#KoMaHomepage
           nix-store --gc --option keep-derivations true --option keep-outputs true
+
+  report:
+    needs: check-links
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create or update the link check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Scheduled link check failed'
+          body="The [full link check]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID) failed on \`$GITHUB_SHA\`. See the workflow logs for details."
+          issue=$(gh issue list --state open --search "in:title \"$title\"" \
+            --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [[ -n "$issue" ]]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
